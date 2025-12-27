@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<title>TEST PWA → OCH → KillerPlayer</title>
+<title>TEST PWA → OCH Courses → KillerPlayer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <style>
@@ -29,8 +29,9 @@ button{
     position:fixed;
     top:0;left:0;
     width:100%;height:100%;
-    background:rgba(0,0,0,.9);
+    background:#000;
     display:none;
+    z-index:99999;
 }
 
 #ochFrameWrapper{
@@ -43,6 +44,7 @@ button{
     width:100%;
     height:100%;
     border:none;
+    background:white;
 }
 
 .close{
@@ -54,20 +56,30 @@ button{
     background:red;
     padding:8px 14px;
     border-radius:8px;
+    z-index: 100000;
+}
+
+#loader{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    color:white;
+    font-size:20px;
 }
 </style>
 </head>
 
 <body>
 
-<h1>TEST : PWA ➜ OCH ➜ KillerPlayer</h1>
+<h1>TEST : PWA ➜ OCH COURSES ➜ KillerPlayer</h1>
 <p>Objectif : vérifier si KillerPlayer fonctionne dans OCH ouvert dans une modale.</p>
 
 <button onclick="openModal()">Ouvrir OCH EN MODALE</button>
 
 <br>
 
-<button onclick="window.open('https://deenvertissement.fr','_blank')">
+<button onclick="window.open('https://ihaveadeen.onlinecoursehost.com/courses','_blank')">
 Tester OCH en NOUVEL ONGLET (référence)
 </button>
 
@@ -77,23 +89,34 @@ Tester OCH en NOUVEL ONGLET (référence)
 
    <span class="close" onclick="closeModal()">FERMER</span>
 
+   <div id="loader">Chargement OCH… ⏳</div>
+
    <iframe
      id="ochFrame"
-     src="https://deenvertissement.fr"
-     allow="autoplay; fullscreen; encrypted-media; picture-in-picture; camera; microphone; clipboard-read; clipboard-write"
-     sandbox="allow-scripts allow-same-origin allow-forms allow-top-navigation-by-user-activation allow-popups allow-presentation">
+     src="https://ihaveadeen.onlinecoursehost.com/courses"
+     allow="autoplay; fullscreen; encrypted-media; picture-in-picture; camera; microphone; geolocation; clipboard-read; clipboard-write; web-share; payment; xr-spatial-tracking; cross-origin-isolated"
+     allowfullscreen
+     referrerpolicy="no-referrer-when-downgrade">
    </iframe>
 
  </div>
 </div>
 
 <script>
+const modal = document.getElementById("ochModal");
+const frame = document.getElementById("ochFrame");
+const loader = document.getElementById("loader");
+
 function openModal(){
- document.getElementById("ochModal").style.display="block";
+ modal.style.display="block";
+ loader.style.display="block";
+ frame.onload = () => loader.style.display="none";
 }
 
 function closeModal(){
- document.getElementById("ochModal").style.display="none";
+ modal.style.display="none";
+ frame.src = "about:blank";
+ setTimeout(()=> frame.src="https://ihaveadeen.onlinecoursehost.com/courses",500);
 }
 </script>
 
