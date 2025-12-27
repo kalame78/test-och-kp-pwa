@@ -52,8 +52,7 @@
       border: 1px solid #1f2937;
       margin-bottom: 16px;
     }
-    .btn-primary,
-    .btn-secondary {
+    .btn-primary {
       width: 100%;
       display: inline-flex;
       align-items: center;
@@ -64,25 +63,14 @@
       border: none;
       font-size: 0.95rem;
       font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-primary {
       background: linear-gradient(90deg, #facc15, #eab308);
       color: #111827;
+      cursor: pointer;
       box-shadow: 0 8px 20px rgba(250, 204, 21, 0.4);
-      margin-bottom: 10px;
     }
     .btn-primary:active {
       transform: translateY(1px);
       box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
-    }
-    .btn-secondary {
-      background: #111827;
-      color: #e5e7eb;
-      border: 1px solid #374151;
-    }
-    .btn-secondary:active {
-      transform: translateY(1px);
     }
     .info {
       font-size: 0.8rem;
@@ -159,19 +147,13 @@
         4. Lance la vidéo et observe le comportement
       </p>
 
-      <!-- Bouton principal : OCH dans la modale -->
       <button id="open-och" class="btn-primary">
-        <span>📚 Ouvrir OCH dans la modale (test)</span>
-      </button>
-
-      <!-- Bouton secours : OCH dans un nouvel onglet -->
-      <button id="open-och-tab" class="btn-secondary">
-        🌐 Ouvrir OCH dans un nouvel onglet (pour login Google)
+        <span>📚 Ouvrir l’espace de cours OCH</span>
       </button>
 
       <div class="info">
-        Utilise plutôt la modale pour tester le problème KillerPlayer.<br>
-        Si la connexion Google ne marche pas dans la modale, ouvre OCH en onglet.
+        La fenêtre qui s’ouvre est une <strong>modale plein écran</strong> intégrée
+        dans cette petite PWA de test.
       </div>
     </div>
   </div>
@@ -192,7 +174,7 @@
       <iframe
         id="och-frame"
         class="modal-iframe"
-        src="https://ihaveadeen.onlinecoursehost.com/login"
+        src="https://deenvertissement.fr"
         allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
         sandbox="allow-scripts allow-same-origin allow-presentation"
       ></iframe>
@@ -201,7 +183,6 @@
 
   <script>
     const openBtn = document.getElementById('open-och');
-    const openTabBtn = document.getElementById('open-och-tab');
     const closeBtn = document.getElementById('close-och');
     const modal = document.getElementById('och-modal');
 
@@ -213,11 +194,7 @@
       modal.classList.remove('active');
     });
 
-    openTabBtn.addEventListener('click', () => {
-      window.open('https://ihaveadeen.onlinecoursehost.com/login', '_blank');
-    });
-
-    // Pas de fermeture sur clic extérieur : uniquement via la croix
+    // On évite de fermer la modale par clic en dehors : uniquement via la croix
   </script>
 
 </body>
