@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>TEST OCH + KillerPlayer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #020617;
+      color: #e5e7eb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .app {
+      width: 100%;
+      max-width: 480px;
+      background: #020617;
+      border-radius: 20px;
+      border: 1px solid #1e293b;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      padding: 20px;
+    }
+    .title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 10px;
+      color: #facc15;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      text-align: center;
+      color: #94a3b8;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid #1f2937;
+      margin-bottom: 16px;
+    }
+    .btn-primary,
+    .btn-secondary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, #facc15, #eab308);
+      color: #111827;
+      box-shadow: 0 8px 20px rgba(250, 204, 21, 0.4);
+      margin-bottom: 10px;
+    }
+    .btn-primary:active {
+      transform: translateY(1px);
+      box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
+    }
+    .btn-secondary {
+      background: #111827;
+      color: #e5e7eb;
+      border: 1px solid #374151;
+    }
+    .btn-secondary:active {
+      transform: translateY(1px);
+    }
+    .info {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 8px;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* MODALE PLEIN ÉCRAN */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: #020617;
+      z-index: 9999;
+      display: none;        /* show via JS */
+      flex-direction: column;
+    }
+    .modal-backdrop.active {
+      display: flex;
+    }
+    .modal-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #020617;
+      border-bottom: 1px solid #1e293b;
+    }
+    .modal-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+    .modal-subtitle {
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+    .modal-close-btn {
+      border: none;
+      background: transparent;
+      color: #9ca3af;
+      font-size: 1.4rem;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+    .modal-body {
+      flex: 1 1 auto;
+      background: #020617;
+    }
+    .modal-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <div class="title">TEST OCH + KP</div>
+    <div class="subtitle">
+      PWA de test : App ➜ Modale ➜ OCH ➜ KillerPlayer
+    </div>
+
+    <div class="card">
+      <p style="font-size:0.9rem; margin-bottom:10px;">
+        1. Clique sur le bouton ci-dessous<br>
+        2. Connecte-toi à ton compte OCH<br>
+        3. Va dans ta leçon test contenant <strong>KillerPlayer</strong><br>
+        4. Lance la vidéo et observe le comportement
+      </p>
+
+      <!-- Bouton principal : OCH dans la modale -->
+      <button id="open-och" class="btn-primary">
+        <span>📚 Ouvrir OCH dans la modale (test)</span>
+      </button>
+
+      <!-- Bouton secours : OCH dans un nouvel onglet -->
+      <button id="open-och-tab" class="btn-secondary">
+        🌐 Ouvrir OCH dans un nouvel onglet (pour login Google)
+      </button>
+
+      <div class="info">
+        Utilise plutôt la modale pour tester le problème KillerPlayer.<br>
+        Si la connexion Google ne marche pas dans la modale, ouvre OCH en onglet.
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE OCH -->
+  <div id="och-modal" class="modal-backdrop">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Espace de cours Deenvertissement</div>
+        <div class="modal-subtitle">App ➜ Iframe ➜ OCH ➜ KillerPlayer (test)</div>
+      </div>
+      <button class="modal-close-btn" id="close-och" aria-label="Fermer">
+        ×
+      </button>
+    </div>
+    <div class="modal-body">
+      <!-- IFRAME OCH AVEC PERMISSIONS RECOMMANDÉES PAR KP -->
+      <iframe
+        id="och-frame"
+        class="modal-iframe"
+        src="https://ihaveadeen.onlinecoursehost.com/login"
+        allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+        sandbox="allow-scripts allow-same-origin allow-presentation"
+      ></iframe>
+    </div>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById('open-och');
+    const openTabBtn = document.getElementById('open-och-tab');
+    const closeBtn = document.getElementById('close-och');
+    const modal = document.getElementById('och-modal');
+
+    openBtn.addEventListener('click', () => {
+      modal.classList.add('active');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+
+    openTabBtn.addEventListener('click', () => {
+      window.open('https://ihaveadeen.onlinecoursehost.com/login', '_blank');
+    });
+
+    // Pas de fermeture sur clic extérieur : uniquement via la croix
+  </script>
+
+</body>
+</html>
